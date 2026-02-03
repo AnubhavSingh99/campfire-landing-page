@@ -2,12 +2,8 @@ import { ArrowRight } from 'lucide-react';
 
 const HeroSection = () => {
   return (
-    <section 
-      className="min-h-screen flex flex-col justify-center px-6 md:px-12 lg:px-20 pt-24 pb-32 relative bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: 'url(/hero.png)' }}
-    >
-      <div className="absolute inset-0 bg-background/70" />
-      <div className="max-w-4xl mx-auto w-full relative z-10">
+    <section className="min-h-screen flex flex-col justify-center px-6 md:px-12 lg:px-20 pt-24 pb-32">
+      <div className="max-w-4xl mx-auto w-full">
         {/* Top link */}
         <a 
           href="#who" 
