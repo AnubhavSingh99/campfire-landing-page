@@ -1,9 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap');
 
 @layer base {
   :root {
@@ -54,9 +54,10 @@
   }
 }
 
-/* Gothic/Blackletter title font */
+/* League Spartan title font */
 .font-gothic {
-  font-family: 'UnifrakturMaguntia', cursive;
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 700;
 }
 
 /* Hero title styling */

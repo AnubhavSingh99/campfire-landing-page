@@ -15,7 +15,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        gothic: ['UnifrakturMaguntia', 'cursive'],
+        gothic: ['League Spartan', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

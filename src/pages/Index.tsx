@@ -1,7 +1,6 @@
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
 import ContentSection from '@/components/ContentSection';
-import RegistrationForm from '@/components/RegistrationForm';
 import Footer from '@/components/Footer';
 
 const Index = () => {
@@ -10,7 +9,6 @@ const Index = () => {
       <Navbar />
       <HeroSection />
       <ContentSection />
-      <RegistrationForm />
       <Footer />
     </div>
   );

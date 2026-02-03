@@ -1,9 +1,12 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const ContentSection = () => {
-  const scrollToRegister = () => {
-    document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' });
+  const navigate = useNavigate();
+
+  const goToRegister = () => {
+    navigate('/register');
   };
 
   return (
@@ -161,7 +164,7 @@ const ContentSection = () => {
             <Button 
               variant="hero" 
               size="xl" 
-              onClick={scrollToRegister}
+              onClick={goToRegister}
               className="group"
             >
               Register Now

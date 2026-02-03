@@ -8,6 +8,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { ArrowRight } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { supabase } from '@/lib/supabase';
+import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -20,6 +22,7 @@ type FormData = z.infer<typeof formSchema>;
 
 const RegistrationForm = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const { toast } = useToast();
   
   const {
     register,
@@ -30,17 +33,37 @@ const RegistrationForm = () => {
   });
 
   const onSubmit = async (data: FormData) => {
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    console.log('Form submitted:', data);
-    
-    confetti({
-      particleCount: 100,
-      spread: 70,
-      origin: { y: 0.6 },
-      colors: ['#22c55e', '#4ade80', '#86efac'],
-    });
-    
-    setIsSubmitted(true);
+    try {
+      // Save to Supabase
+      const { error } = await supabase
+        .from('registrations')
+        .insert([{
+          name: data.name,
+          email: data.email,
+          whatsapp: data.whatsapp,
+          why_campfire: data.whyCampfire,
+          created_at: new Date().toISOString(),
+        }]);
+
+      if (error) throw error;
+
+      // Success confetti
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#22c55e', '#4ade80', '#86efac'],
+      });
+      
+      setIsSubmitted(true);
+    } catch (error: any) {
+      console.error('Registration error:', error);
+      toast({
+        title: 'Registration Failed',
+        description: error.message || 'Something went wrong. Please try again.',
+        variant: 'destructive',
+      });
+    }
   };
 
   if (isSubmitted) {
