@@ -7,40 +7,35 @@
 
 @layer base {
   :root {
-    --background: 147 75% 8%;
+    --background: 142 76% 11%;
     --foreground: 0 0% 100%;
 
-    --card: 147 70% 10%;
+    --card: 142 70% 13%;
     --card-foreground: 0 0% 100%;
 
-    --popover: 147 70% 10%;
+    --popover: 142 70% 13%;
     --popover-foreground: 0 0% 100%;
 
     --primary: 0 0% 100%;
-    --primary-foreground: 147 75% 8%;
+    --primary-foreground: 142 76% 11%;
 
-    --secondary: 147 60% 15%;
+    --secondary: 142 60% 16%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 147 50% 20%;
-    --muted-foreground: 147 20% 70%;
+    --muted: 142 50% 20%;
+    --muted-foreground: 142 20% 65%;
 
-    --accent: 30 100% 60%;
-    --accent-foreground: 0 0% 0%;
+    --accent: 142 76% 11%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 147 40% 20%;
-    --input: 147 40% 20%;
+    --border: 142 40% 22%;
+    --input: 142 40% 22%;
     --ring: 0 0% 100%;
 
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    --background: 147 75% 8%;
-    --foreground: 0 0% 100%;
+    --radius: 0rem;
   }
 }
 
@@ -64,26 +59,17 @@
   font-family: 'UnifrakturMaguntia', cursive;
 }
 
-/* Grid pattern overlay */
-.grid-pattern {
-  background-image: 
-    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-
 /* Hero title styling */
 .hero-title {
-  font-size: clamp(5rem, 18vw, 14rem);
+  font-size: clamp(4.5rem, 16vw, 11rem);
   line-height: 1;
   letter-spacing: -0.02em;
 }
 
 /* Monospace label styling */
 .label-mono {
-  font-family: 'Inter', monospace;
-  font-size: 0.875rem;
-  letter-spacing: 0.15em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   font-weight: 500;
 }
@@ -92,7 +78,7 @@
 @keyframes fade-in-up {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -101,7 +87,7 @@
 }
 
 .animate-fade-in-up {
-  animation: fade-in-up 0.8s ease-out forwards;
+  animation: fade-in-up 0.6s ease-out forwards;
 }
 
 .animation-delay-100 { animation-delay: 0.1s; }
@@ -109,28 +95,18 @@
 .animation-delay-300 { animation-delay: 0.3s; }
 .animation-delay-400 { animation-delay: 0.4s; }
 .animation-delay-500 { animation-delay: 0.5s; }
+.animation-delay-600 { animation-delay: 0.6s; }
 
-/* Link underline animation */
+/* Link with arrow */
 .link-arrow {
-  @apply inline-flex items-center gap-2 border-b border-foreground/50 pb-0.5 hover:border-foreground transition-colors;
+  @apply inline-flex items-center gap-2 hover:opacity-70 transition-opacity;
 }
 
-/* Section divider */
-.section-divider {
-  @apply w-16 h-px bg-foreground/30;
+/* Prose styling for body text */
+.prose-camp {
+  @apply text-lg md:text-xl leading-relaxed;
 }
 
-/* Ember glow */
-@keyframes ember-pulse {
-  0%, 100% { opacity: 0.6; filter: blur(20px); }
-  50% { opacity: 0.9; filter: blur(30px); }
-}
-
-.ember-glow {
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, hsl(30 100% 50% / 0.15) 0%, transparent 70%);
-  animation: ember-pulse 4s ease-in-out infinite;
-  pointer-events: none;
+.prose-camp-sm {
+  @apply text-base md:text-lg leading-relaxed;
 }

@@ -13,8 +13,7 @@ const formSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
   email: z.string().email('Please enter a valid email'),
   whatsapp: z.string().min(10, 'Please enter a valid WhatsApp number'),
-  whyCampfire: z.string().min(20, 'Tell us a bit more (at least 20 characters)'),
-  dietary: z.string().optional(),
+  whyCampfire: z.string().min(10, 'Tell us a bit more'),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -38,7 +37,7 @@ const RegistrationForm = () => {
       particleCount: 100,
       spread: 70,
       origin: { y: 0.6 },
-      colors: ['#f97316', '#fb923c', '#fdba74'],
+      colors: ['#22c55e', '#4ade80', '#86efac'],
     });
     
     setIsSubmitted(true);
@@ -46,127 +45,95 @@ const RegistrationForm = () => {
 
   if (isSubmitted) {
     return (
-      <section id="register" className="py-32 px-6 md:px-12 bg-secondary/30">
+      <section id="register" className="py-32 px-6 md:px-12 lg:px-20 bg-secondary/50">
         <div className="max-w-xl mx-auto text-center">
-          <p className="text-6xl mb-8">🔥</p>
-          <h2 className="text-3xl md:text-4xl font-light mb-6">You're In</h2>
-          <p className="text-foreground/70 mb-8">
-            Check your WhatsApp for next steps. See you around the fire.
+          <p className="text-5xl mb-8">🔥</p>
+          <p className="text-2xl md:text-3xl font-light mb-6">You're In</p>
+          <p className="text-foreground/70 mb-8 prose-camp-sm">
+            We'll reach out on WhatsApp with details. See you at Lodhi Garden.
           </p>
-          <a 
-            href="https://discord.gg/" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="link-arrow inline-flex"
-          >
-            Join the Discord community <ArrowRight className="w-4 h-4" />
-          </a>
         </div>
       </section>
     );
   }
 
   return (
-    <section id="register" className="py-32 px-6 md:px-12 bg-secondary/30">
+    <section id="register" className="py-32 px-6 md:px-12 lg:px-20 bg-secondary/50">
       <div className="max-w-xl mx-auto">
-        <div className="section-divider mb-12" />
+        <p className="label-mono text-foreground/50 mb-8">REGISTER</p>
         
-        <h2 className="label-mono text-foreground/60 mb-8">
-          CLAIM YOUR SPOT
-        </h2>
-        
-        <p className="text-2xl md:text-3xl leading-relaxed font-light mb-12">
-          50 spots. Once they're gone, they're gone.
+        <p className="text-2xl md:text-3xl font-light mb-16">
+          Join us at Lodhi Garden on 22 Feb.
         </p>
         
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-          <div className="space-y-2">
-            <Label htmlFor="name" className="label-mono text-xs">NAME</Label>
+          <div className="space-y-3">
+            <Label htmlFor="name" className="label-mono text-xs text-foreground/50">NAME</Label>
             <Input 
               id="name" 
-              placeholder="Your full name" 
+              placeholder="Your name" 
               {...register('name')}
-              className="bg-background border-border/50 h-12 text-base"
+              className="bg-background/50 border-border h-12 text-base rounded-none"
             />
             {errors.name && (
-              <p className="text-sm text-accent">{errors.name.message}</p>
+              <p className="text-sm text-destructive">{errors.name.message}</p>
             )}
           </div>
           
-          <div className="space-y-2">
-            <Label htmlFor="email" className="label-mono text-xs">EMAIL</Label>
+          <div className="space-y-3">
+            <Label htmlFor="email" className="label-mono text-xs text-foreground/50">EMAIL</Label>
             <Input 
               id="email" 
               type="email" 
               placeholder="you@example.com" 
               {...register('email')}
-              className="bg-background border-border/50 h-12 text-base"
+              className="bg-background/50 border-border h-12 text-base rounded-none"
             />
             {errors.email && (
-              <p className="text-sm text-accent">{errors.email.message}</p>
+              <p className="text-sm text-destructive">{errors.email.message}</p>
             )}
           </div>
           
-          <div className="space-y-2">
-            <Label htmlFor="whatsapp" className="label-mono text-xs">WHATSAPP</Label>
+          <div className="space-y-3">
+            <Label htmlFor="whatsapp" className="label-mono text-xs text-foreground/50">WHATSAPP</Label>
             <Input 
               id="whatsapp" 
               placeholder="+91 98765 43210" 
               {...register('whatsapp')}
-              className="bg-background border-border/50 h-12 text-base"
+              className="bg-background/50 border-border h-12 text-base rounded-none"
             />
             {errors.whatsapp && (
-              <p className="text-sm text-accent">{errors.whatsapp.message}</p>
+              <p className="text-sm text-destructive">{errors.whatsapp.message}</p>
             )}
           </div>
           
-          <div className="space-y-2">
-            <Label htmlFor="whyCampfire" className="label-mono text-xs">WHY CAMPFIRE?</Label>
+          <div className="space-y-3">
+            <Label htmlFor="whyCampfire" className="label-mono text-xs text-foreground/50">WHAT ARE YOU BUILDING?</Label>
             <Textarea 
               id="whyCampfire" 
-              placeholder="What brings you here? What are you building?" 
+              placeholder="Tell us about yourself, what you're working on, or what brings you here..." 
               rows={4}
               {...register('whyCampfire')}
-              className="bg-background border-border/50 text-base resize-none"
+              className="bg-background/50 border-border text-base resize-none rounded-none"
             />
             {errors.whyCampfire && (
-              <p className="text-sm text-accent">{errors.whyCampfire.message}</p>
+              <p className="text-sm text-destructive">{errors.whyCampfire.message}</p>
             )}
           </div>
           
-          <div className="space-y-2">
-            <Label htmlFor="dietary" className="label-mono text-xs">DIETARY PREFERENCES (OPTIONAL)</Label>
-            <Input 
-              id="dietary" 
-              placeholder="Veg, non-veg, allergies..." 
-              {...register('dietary')}
-              className="bg-background border-border/50 h-12 text-base"
-            />
+          <div className="pt-4">
+            <Button 
+              type="submit" 
+              variant="hero" 
+              size="xl" 
+              className="w-full group"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? 'Submitting...' : 'Secure My Spot'}
+              <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+            </Button>
           </div>
-          
-          <Button 
-            type="submit" 
-            variant="hero" 
-            size="xl" 
-            className="w-full group"
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? 'Submitting...' : 'Secure My Spot'}
-            <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-          </Button>
         </form>
-        
-        <div className="mt-12 pt-8 border-t border-border text-center">
-          <p className="text-sm text-foreground/50 mb-4">Join the community</p>
-          <a 
-            href="https://discord.gg/" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="link-arrow text-sm inline-flex"
-          >
-            Discord <ArrowRight className="w-3 h-3" />
-          </a>
-        </div>
       </div>
     </section>
   );
