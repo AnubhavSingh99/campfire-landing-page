@@ -1,51 +1,49 @@
 const attendees = [
-  { role: 'Tech Student', emoji: '🎓' },
-  { role: 'Event Organizer', emoji: '🎪' },
-  { role: 'Full-Stack Dev', emoji: '💻' },
-  { role: 'Startup Founder', emoji: '🚀' },
-  { role: 'Content Creator', emoji: '🎬' },
-  { role: 'Product Designer', emoji: '🎨' },
-  { role: 'Community Builder', emoji: '🤝' },
-  { role: 'You!', emoji: '✨' },
+  { role: 'Tech Student', desc: 'Building side projects' },
+  { role: 'Event Organizer', desc: 'Creating experiences' },
+  { role: 'Full-Stack Dev', desc: 'Shipping products' },
+  { role: 'Startup Founder', desc: 'Scaling ventures' },
+  { role: 'Content Creator', desc: 'Telling stories' },
+  { role: 'Product Designer', desc: 'Crafting interfaces' },
+  { role: 'Community Builder', desc: 'Connecting people' },
+  { role: 'You', desc: 'Making history' },
 ];
 
 const AttendeesSection = () => {
   return (
-    <section className="py-24 px-4">
-      <div className="container max-w-4xl">
-        <h2 className="text-3xl md:text-5xl font-bold mb-4 text-center">
-          Who's Coming?
+    <section id="attendees" className="py-32 px-6 md:px-12">
+      <div className="max-w-4xl mx-auto">
+        <div className="section-divider mb-12" />
+        
+        <h2 className="label-mono text-foreground/60 mb-8">
+          WHO'S COMING?
         </h2>
-        <p className="text-muted-foreground text-center mb-16">
-          A curated mix of builders, dreamers, and doers
+        
+        <p className="text-2xl md:text-3xl leading-relaxed font-light mb-16 max-w-xl">
+          A curated circle of builders, dreamers, and doers.
         </p>
         
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid md:grid-cols-2 gap-x-16 gap-y-8">
           {attendees.map((attendee, index) => (
             <div 
               key={attendee.role}
-              className={`group relative aspect-square rounded-xl overflow-hidden ${
-                attendee.role === 'You!' ? 'bg-primary/20 border-2 border-primary' : 'bg-card border border-border'
-              } flex flex-col items-center justify-center p-4 transition-all duration-300 hover:scale-105 hover:border-primary/50`}
+              className={`flex items-center gap-6 py-4 ${
+                index < attendees.length - 2 ? 'border-b border-border' : ''
+              } ${attendee.role === 'You' ? 'text-accent' : ''}`}
             >
-              {/* Blurred avatar placeholder */}
-              <div className={`w-16 h-16 rounded-full mb-3 flex items-center justify-center text-3xl ${
-                attendee.role === 'You!' ? 'bg-primary/30' : 'bg-muted'
+              <div className={`w-12 h-12 rounded-full flex items-center justify-center text-xl ${
+                attendee.role === 'You' 
+                  ? 'bg-accent/20 border border-accent/50' 
+                  : 'bg-secondary'
               }`}>
-                {attendee.emoji}
+                {attendee.role.charAt(0)}
               </div>
-              
-              <span className={`text-sm font-medium text-center ${
-                attendee.role === 'You!' ? 'text-primary' : 'text-foreground'
-              }`}>
-                {attendee.role}
-              </span>
-              
-              {attendee.role === 'You!' && (
-                <span className="absolute top-2 right-2 text-xs bg-primary text-primary-foreground px-2 py-0.5 rounded-full">
-                  Apply
-                </span>
-              )}
+              <div>
+                <p className={`font-medium ${attendee.role === 'You' ? 'text-accent' : ''}`}>
+                  {attendee.role}
+                </p>
+                <p className="text-sm text-foreground/50">{attendee.desc}</p>
+              </div>
             </div>
           ))}
         </div>
