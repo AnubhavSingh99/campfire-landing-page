@@ -1,38 +1,33 @@
-import { MapPin, MessageCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const Footer = () => {
   return (
-    <footer className="py-12 px-4 border-t border-border">
-      <div className="container max-w-4xl">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="text-center md:text-left">
-            <p className="text-lg font-semibold mb-1">Campfire</p>
-            <p className="text-sm text-muted-foreground">
+    <footer className="py-16 px-6 md:px-12 border-t border-border">
+      <div className="max-w-4xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-12">
+          <div>
+            <p className="font-gothic text-3xl mb-4">Campfire</p>
+            <p className="text-foreground/60 text-sm">
               Organized by The Builder Community
             </p>
           </div>
           
-          <div className="flex items-center gap-6">
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <MapPin className="w-4 h-4" />
-              <span>Greater Noida, India</span>
-            </div>
-            
+          <div className="space-y-4 md:text-right">
+            <p className="label-mono text-foreground/60 text-xs">GREATER NOIDA, INDIA</p>
             <a 
               href="https://wa.me/919876543210" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors"
+              className="link-arrow text-sm inline-flex"
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>Questions? WhatsApp us</span>
+              Questions? WhatsApp us <ArrowRight className="w-3 h-3" />
             </a>
           </div>
         </div>
         
-        <div className="mt-8 pt-6 border-t border-border text-center">
-          <p className="text-xs text-muted-foreground">
-            © 2026 Campfire. Built with 🔥 for builders, by builders.
+        <div className="mt-16 pt-8 border-t border-border">
+          <p className="text-xs text-foreground/40">
+            © 2026 Campfire. Built with fire for builders, by builders.
           </p>
         </div>
       </div>

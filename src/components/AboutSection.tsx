@@ -1,47 +1,47 @@
-import { Flame, Users, Lightbulb } from 'lucide-react';
-
 const AboutSection = () => {
   return (
-    <section className="py-24 px-4">
-      <div className="container max-w-4xl">
-        <h2 className="text-3xl md:text-5xl font-bold mb-8 text-center">
-          What is <span className="text-gradient">Campfire</span>?
+    <section id="about" className="py-32 px-6 md:px-12">
+      <div className="max-w-4xl mx-auto">
+        <div className="section-divider mb-12" />
+        
+        <h2 className="label-mono text-foreground/60 mb-8">
+          WHAT IS CAMPFIRE?
         </h2>
         
-        <p className="text-lg md:text-xl text-muted-foreground text-center mb-16 max-w-3xl mx-auto leading-relaxed">
-          Think Artifact meets Blueprint — but for Indian builders. Gather around the fire, 
-          share war stories, and spark ideas that might just change everything.
-        </p>
+        <div className="space-y-8 max-w-2xl">
+          <p className="text-2xl md:text-3xl leading-relaxed font-light">
+            Think Artifact meets Blueprint — but for Indian builders.
+          </p>
+          
+          <p className="text-lg text-foreground/70 leading-relaxed">
+            Gather around the fire, share war stories, and spark ideas that might just change everything. 
+            No pitches. No investors. Just founders helping founders.
+          </p>
+          
+          <p className="text-lg text-foreground/70 leading-relaxed">
+            Past guests include Machao founders, tech interns who became CEOs, and builders who shipped 
+            products that millions now use daily.
+          </p>
+          
+          <p className="text-lg leading-relaxed">
+            This February: Deep dives on full-stack development, event building, and startup lessons 
+            from the trenches.
+          </p>
+        </div>
         
-        <div className="grid md:grid-cols-3 gap-8">
-          <div className="group p-6 rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-300">
-            <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-              <Flame className="w-6 h-6 text-primary" />
-            </div>
-            <h3 className="text-lg font-semibold mb-2">Real Stories</h3>
-            <p className="text-muted-foreground text-sm">
-              Past guests include Machao founders, tech interns who became CEOs. Unfiltered insights only.
-            </p>
+        {/* Stats */}
+        <div className="grid grid-cols-3 gap-8 mt-20 pt-12 border-t border-border">
+          <div>
+            <p className="text-4xl md:text-5xl font-light mb-2">50</p>
+            <p className="label-mono text-foreground/60 text-xs">SPOTS</p>
           </div>
-          
-          <div className="group p-6 rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-300">
-            <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-              <Users className="w-6 h-6 text-primary" />
-            </div>
-            <h3 className="text-lg font-semibold mb-2">Curated Circle</h3>
-            <p className="text-muted-foreground text-sm">
-              50 handpicked founders, creators, and builders. Quality over quantity, always.
-            </p>
+          <div>
+            <p className="text-4xl md:text-5xl font-light mb-2">1</p>
+            <p className="label-mono text-foreground/60 text-xs">NIGHT</p>
           </div>
-          
-          <div className="group p-6 rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-300">
-            <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-              <Lightbulb className="w-6 h-6 text-primary" />
-            </div>
-            <h3 className="text-lg font-semibold mb-2">Deep Dives</h3>
-            <p className="text-muted-foreground text-sm">
-              Next up: Full-stack dev, event building, and startup lessons from the trenches.
-            </p>
+          <div>
+            <p className="text-4xl md:text-5xl font-light mb-2">∞</p>
+            <p className="label-mono text-foreground/60 text-xs">CONNECTIONS</p>
           </div>
         </div>
       </div>

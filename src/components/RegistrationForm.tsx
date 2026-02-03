@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { MessageCircle, Send, PartyPopper } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 const formSchema = z.object({
@@ -31,16 +31,14 @@ const RegistrationForm = () => {
   });
 
   const onSubmit = async (data: FormData) => {
-    // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1000));
     console.log('Form submitted:', data);
     
-    // Trigger confetti
     confetti({
       particleCount: 100,
       spread: 70,
       origin: { y: 0.6 },
-      colors: ['#10B981', '#34D399', '#6EE7B7'],
+      colors: ['#f97316', '#fb923c', '#fdba74'],
     });
     
     setIsSubmitted(true);
@@ -48,105 +46,101 @@ const RegistrationForm = () => {
 
   if (isSubmitted) {
     return (
-      <section id="register" className="py-24 px-4 bg-secondary/30">
-        <div className="container max-w-lg">
-          <div className="text-center p-12 rounded-2xl bg-card border border-primary/30">
-            <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-              <PartyPopper className="w-10 h-10 text-primary" />
-            </div>
-            <h2 className="text-3xl font-bold mb-4">You're In! 🔥</h2>
-            <p className="text-muted-foreground mb-6">
-              Check your WhatsApp for next steps. See you around the fire.
-            </p>
-            <Button variant="heroOutline" asChild>
-              <a 
-                href="https://discord.gg/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2"
-              >
-                <MessageCircle className="w-4 h-4" />
-                Join Discord Community
-              </a>
-            </Button>
-          </div>
+      <section id="register" className="py-32 px-6 md:px-12 bg-secondary/30">
+        <div className="max-w-xl mx-auto text-center">
+          <p className="text-6xl mb-8">🔥</p>
+          <h2 className="text-3xl md:text-4xl font-light mb-6">You're In</h2>
+          <p className="text-foreground/70 mb-8">
+            Check your WhatsApp for next steps. See you around the fire.
+          </p>
+          <a 
+            href="https://discord.gg/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="link-arrow inline-flex"
+          >
+            Join the Discord community <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
       </section>
     );
   }
 
   return (
-    <section id="register" className="py-24 px-4 bg-secondary/30">
-      <div className="container max-w-lg">
-        <h2 className="text-3xl md:text-5xl font-bold mb-4 text-center">
-          Claim Your Spot
+    <section id="register" className="py-32 px-6 md:px-12 bg-secondary/30">
+      <div className="max-w-xl mx-auto">
+        <div className="section-divider mb-12" />
+        
+        <h2 className="label-mono text-foreground/60 mb-8">
+          CLAIM YOUR SPOT
         </h2>
-        <p className="text-muted-foreground text-center mb-12">
+        
+        <p className="text-2xl md:text-3xl leading-relaxed font-light mb-12">
           50 spots. Once they're gone, they're gone.
         </p>
         
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 p-8 rounded-2xl bg-card border border-border">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
           <div className="space-y-2">
-            <Label htmlFor="name">Name</Label>
+            <Label htmlFor="name" className="label-mono text-xs">NAME</Label>
             <Input 
               id="name" 
               placeholder="Your full name" 
               {...register('name')}
-              className="bg-background"
+              className="bg-background border-border/50 h-12 text-base"
             />
             {errors.name && (
-              <p className="text-sm text-destructive">{errors.name.message}</p>
+              <p className="text-sm text-accent">{errors.name.message}</p>
             )}
           </div>
           
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email" className="label-mono text-xs">EMAIL</Label>
             <Input 
               id="email" 
               type="email" 
               placeholder="you@example.com" 
               {...register('email')}
-              className="bg-background"
+              className="bg-background border-border/50 h-12 text-base"
             />
             {errors.email && (
-              <p className="text-sm text-destructive">{errors.email.message}</p>
+              <p className="text-sm text-accent">{errors.email.message}</p>
             )}
           </div>
           
           <div className="space-y-2">
-            <Label htmlFor="whatsapp">WhatsApp Number</Label>
+            <Label htmlFor="whatsapp" className="label-mono text-xs">WHATSAPP</Label>
             <Input 
               id="whatsapp" 
               placeholder="+91 98765 43210" 
               {...register('whatsapp')}
-              className="bg-background"
+              className="bg-background border-border/50 h-12 text-base"
             />
             {errors.whatsapp && (
-              <p className="text-sm text-destructive">{errors.whatsapp.message}</p>
+              <p className="text-sm text-accent">{errors.whatsapp.message}</p>
             )}
           </div>
           
           <div className="space-y-2">
-            <Label htmlFor="whyCampfire">Why Campfire?</Label>
+            <Label htmlFor="whyCampfire" className="label-mono text-xs">WHY CAMPFIRE?</Label>
             <Textarea 
               id="whyCampfire" 
-              placeholder="What brings you here? What are you building? What do you want to learn?" 
+              placeholder="What brings you here? What are you building?" 
               rows={4}
               {...register('whyCampfire')}
-              className="bg-background resize-none"
+              className="bg-background border-border/50 text-base resize-none"
             />
             {errors.whyCampfire && (
-              <p className="text-sm text-destructive">{errors.whyCampfire.message}</p>
+              <p className="text-sm text-accent">{errors.whyCampfire.message}</p>
             )}
           </div>
           
           <div className="space-y-2">
-            <Label htmlFor="dietary">Dietary Preferences (optional)</Label>
+            <Label htmlFor="dietary" className="label-mono text-xs">DIETARY PREFERENCES (OPTIONAL)</Label>
             <Input 
               id="dietary" 
               placeholder="Veg, non-veg, allergies..." 
               {...register('dietary')}
-              className="bg-background"
+              className="bg-background border-border/50 h-12 text-base"
             />
           </div>
           
@@ -154,34 +148,25 @@ const RegistrationForm = () => {
             type="submit" 
             variant="hero" 
             size="xl" 
-            className="w-full"
+            className="w-full group"
             disabled={isSubmitting}
           >
-            {isSubmitting ? (
-              'Submitting...'
-            ) : (
-              <>
-                <Send className="w-4 h-4" />
-                Secure My Spot
-              </>
-            )}
+            {isSubmitting ? 'Submitting...' : 'Secure My Spot'}
+            <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
           </Button>
-          
-          <div className="text-center pt-4 border-t border-border">
-            <p className="text-sm text-muted-foreground mb-3">Join the community</p>
-            <Button variant="heroOutline" size="sm" asChild>
-              <a 
-                href="https://discord.gg/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2"
-              >
-                <MessageCircle className="w-4 h-4" />
-                Discord
-              </a>
-            </Button>
-          </div>
         </form>
+        
+        <div className="mt-12 pt-8 border-t border-border text-center">
+          <p className="text-sm text-foreground/50 mb-4">Join the community</p>
+          <a 
+            href="https://discord.gg/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="link-arrow text-sm inline-flex"
+          >
+            Discord <ArrowRight className="w-3 h-3" />
+          </a>
+        </div>
       </div>
     </section>
   );
