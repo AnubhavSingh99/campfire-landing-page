@@ -1,8 +1,6 @@
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
-import AboutSection from '@/components/AboutSection';
-import AgendaSection from '@/components/AgendaSection';
-import AttendeesSection from '@/components/AttendeesSection';
+import ContentSection from '@/components/ContentSection';
 import RegistrationForm from '@/components/RegistrationForm';
 import Footer from '@/components/Footer';
 
@@ -11,9 +9,7 @@ const Index = () => {
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
       <HeroSection />
-      <AboutSection />
-      <AgendaSection />
-      <AttendeesSection />
+      <ContentSection />
       <RegistrationForm />
       <Footer />
     </div>
